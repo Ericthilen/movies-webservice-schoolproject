@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Movies</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; }
+        .row { display: flex; gap: 12px; flex-wrap: wrap; }
+        .field { display: flex; flex-direction: column; }
+        .pager a { margin-right: 8px; }
+        .flash { background: #eef9ee; padding: 8px; border: 1px solid #b6e2b6; }
+    </style>
+</head>
+<body>
+<h1>Movies</h1>
+
+<div th:if="${successMessage}" class="flash" th:text="${successMessage}"></div>
+
+<p>
+    <a th:href="@{/movies/new}">Skapa ny film</a>
+</p>
+
+<form method="get" th:action="@{/movies}" th:object="${search}">
+    <div class="row">
+        <div class="field">
+            <label for="q">Sök (title/director)</label>
+            <input id="q" type="text" th:field="*{q}" />
+        </div>
+
+        <div class="field">
+            <label for="genre">Genre</label>
+            <select id="genre" th:field="*{genre}">
+                <option value="">Alla</option>
+                <option th:each="g : ${genres}" th:value="${g}" th:text="${g}"></option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="minDuration">Min duration</label>
+            <input id="minDuration" type="number" min="1" th:field="*{minDuration}" />
+        </div>
+
+        <div class="field">
+            <label for="maxDuration">Max duration</label>
+            <input id="maxDuration" type="number" min="1" th:field="*{maxDuration}" />
+        </div>
+
+        <div class="field" style="justify-content: flex-end;">
+            <button type="submit">Filtrera</button>
+            <a th:href="@{/movies}">Rensa</a>
+        </div>
+    </div>
+
+    <div th:if="${#fields.hasErrors('*')}" style="color: #b00020; margin-top: 8px;">
+        <div th:errors="*{minDuration}"></div>
+        <div th:errors="*{maxDuration}"></div>
+        <div th:errors="*{durationRangeValid}"></div>
+    </div>
+</form>
+
+<table style="margin-top: 16px;">
+    <thead>
+    <tr>
+        <th>Title</th>
+        <th>Director</th>
+        <th>Genre</th>
+        <th>Release date</th>
+        <th>Duration</th>
+        <th>Actors</th>
+        <th>Åtgärder</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:if="${moviesPage.totalElements == 0}">
+        <td colspan="7">Inga filmer hittades.</td>
+    </tr>
+    <tr th:each="m : ${moviesPage.content}">
+        <td th:text="${m.title}"></td>
+        <td th:text="${m.director}"></td>
+        <td th:text="${m.genre}"></td>
+        <td th:text="${m.releaseDate}"></td>
+        <td th:text="${m.durationMinutes} + ' min'"></td>
+        <td th:text="${m.mainActors == null || m.mainActors.isEmpty() ? '-' : #strings.listJoin(m.mainActors, ', ')}"></td>
+        <td>
+            <a th:href="@{/movies/{id}/edit(id=${m.id})}">Edit</a>
+            <form th:action="@{/movies/{id}/delete(id=${m.id})}" method="post" style="display:inline;">
+                <button type="submit" onclick="return confirm('Ta bort filmen?');">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<div class="pager" style="margin-top: 12px;">
+    <span th:text="'Sida ' + (${moviesPage.number} + 1) + ' av ' + ${moviesPage.totalPages}"></span>
+    <div style="margin-top: 8px;">
+        <a th:if="${moviesPage.hasPrevious()}"
+           th:href="@{/movies(page=${moviesPage.number - 1}, size=${moviesPage.size}, sort='title,asc', q=${search.q}, genre=${search.genre}, minDuration=${search.minDuration}, maxDuration=${search.maxDuration})}">
+            Föregående
+        </a>
+
+        <a th:if="${moviesPage.hasNext()}"
+           th:href="@{/movies(page=${moviesPage.number + 1}, size=${moviesPage.size}, sort='title,asc', q=${search.q}, genre=${search.genre}, minDuration=${search.minDuration}, maxDuration=${search.maxDuration})}">
+            Nästa
+        </a>
+    </div>
+</div>
+
+</body>
+</html>

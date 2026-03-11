@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit movie</title>
+    <style>
+        .error { color: #b00020; }
+        label { display:block; margin-top: 8px; }
+        input, select, textarea { width: 420px; max-width: 100%; }
+    </style>
+</head>
+<body>
+<h1>Uppdatera film</h1>
+
+<p><a th:href="@{/movies}">Tillbaka</a></p>
+
+<form th:action="@{/movies/{id}(id=${id})}" th:object="${movie}" method="post">
+    <label>Title</label>
+    <input type="text" th:field="*{title}" />
+    <div class="error" th:errors="*{title}"></div>
+
+    <label>Release date</label>
+    <input type="date" th:field="*{releaseDate}" />
+    <div class="error" th:errors="*{releaseDate}"></div>
+
+    <label>Director</label>
+    <input type="text" th:field="*{director}" />
+    <div class="error" th:errors="*{director}"></div>
+
+    <label>Duration (minutes)</label>
+    <input type="number" min="1" th:field="*{durationMinutes}" />
+    <div class="error" th:errors="*{durationMinutes}"></div>
+
+    <label>Genre</label>
+    <select th:field="*{genre}">
+        <option value="" disabled>Välj genre</option>
+        <option th:each="g : ${genres}" th:value="${g}" th:text="${g}"></option>
+    </select>
+    <div class="error" th:errors="*{genre}"></div>
+
+    <label>Main actors (max 10, separera med komma)</label>
+    <textarea rows="2" th:field="*{mainActorsCsv}"></textarea>
+    <div class="error" th:errors="*{mainActorsCsv}"></div>
+
+    <p style="margin-top: 12px;">
+        <button type="submit">Spara</button>
+    </p>
+</form>
+</body>
+</html>
