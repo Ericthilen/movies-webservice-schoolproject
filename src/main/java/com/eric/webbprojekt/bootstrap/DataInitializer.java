@@ -51,6 +51,19 @@ public class DataInitializer implements CommandLineRunner {
             "Brad Bird", "Stanley Kubrick", "Martin Scorsese", "Ridley Scott", "John Carpenter"
         };
 
+        String[] actorsPool = {
+            "Leonardo DiCaprio", "Joseph Gordon-Levitt", "Ellen Page", "Keanu Reeves", "Laurence Fishburne",
+            "Carrie-Anne Moss", "Matthew McConaughey", "Anne Hathaway", "Jessica Chastain", "Christian Bale",
+            "Heath Ledger", "Morgan Freeman", "John Travolta", "Samuel L. Jackson", "Uma Thurman",
+            "Brad Pitt", "Edward Norton", "Tom Hanks", "Robin Wright", "Tim Robbins", "Al Pacino",
+            "Robert De Niro", "Marlon Brando", "Jodie Foster", "Anthony Hopkins", "Russell Crowe",
+            "Joaquin Phoenix", "Kate Winslet", "Sam Neill", "Laura Dern", "Jeff Goldblum",
+            "Harrison Ford", "Mark Hamill", "Carrie Fisher", "Ryan Gosling", "Jim Carrey",
+            "Kate Winslet", "Amy Adams", "Timothée Chalamet", "Zendaya", "Scarlett Johansson",
+            "Song Kang-ho", "Bill Murray", "Jamie Foxx", "Christoph Waltz", "Matt Damon",
+            "Frances McDormand", "Emma Stone", "Sigourney Weaver", "Kurt Russell"
+        };
+
         Genre[] genres = Genre.values();
 
         for (int i = 0; i < 50; i++) {
@@ -60,7 +73,12 @@ public class DataInitializer implements CommandLineRunner {
             int duration = 90 + random.nextInt(90);
             LocalDate releaseDate = LocalDate.now().minusYears(random.nextInt(40)).minusMonths(random.nextInt(12)).minusDays(random.nextInt(28));
             
-            List<String> actors = List.of("Actor " + (i * 2 + 1), "Actor " + (i * 2 + 2));
+            String actor1 = actorsPool[random.nextInt(actorsPool.length)];
+            String actor2 = actorsPool[random.nextInt(actorsPool.length)];
+            while (actor1.equals(actor2)) {
+                actor2 = actorsPool[random.nextInt(actorsPool.length)];
+            }
+            List<String> actors = List.of(actor1, actor2);
 
             Movie movie = Movie.builder()
                     .title(title)
