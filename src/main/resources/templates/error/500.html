@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ett fel uppstod (500)</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+        .error-box { background: #f8d7da; border: 1px solid #f5c6cb; color: #721c24; padding: 20px; border-radius: 4px; }
+        pre { background: #eee; padding: 10px; border: 1px solid #ddd; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <div class="error-box">
+        <h1>Ojdå! Ett internt serverfel uppstod (500)</h1>
+        <p>Något gick fel på servern när vi försökte hantera din förfrågan.</p>
+        <p><strong>Meddelande:</strong> <span th:text="${message}">Något oväntat hände.</span></p>
+        <div th:if="${trace}">
+            <h3>Stacktrace (endast för felsökning):</h3>
+            <pre th:text="${trace}"></pre>
+        </div>
+        <a th:href="@{/movies}">Tillbaka till filmlistan</a>
+    </div>
+</body>
+</html>
