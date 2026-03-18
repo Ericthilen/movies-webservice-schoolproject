@@ -92,20 +92,7 @@
     </tbody>
 </table>
 
-<div class="pager" style="margin-top: 12px;">
-    <span th:text="'Sida ' + (${moviesPage.number} + 1) + ' av ' + ${moviesPage.totalPages}"></span>
-    <div style="margin-top: 8px;">
-        <a th:if="${moviesPage.hasPrevious()}"
-           th:href="@{/movies(page=${moviesPage.number - 1}, size=${moviesPage.size}, sort='title,asc', q=${search.q}, genre=${search.genre}, minDuration=${search.minDuration}, maxDuration=${search.maxDuration})}">
-            Föregående
-        </a>
-
-        <a th:if="${moviesPage.hasNext()}"
-           th:href="@{/movies(page=${moviesPage.number + 1}, size=${moviesPage.size}, sort='title,asc', q=${search.q}, genre=${search.genre}, minDuration=${search.minDuration}, maxDuration=${search.maxDuration})}">
-            Nästa
-        </a>
-    </div>
-</div>
+<div th:replace="~{fragments/pagination :: pagination(${moviesPage}, ${search})}"></div>
 
 </body>
 </html>

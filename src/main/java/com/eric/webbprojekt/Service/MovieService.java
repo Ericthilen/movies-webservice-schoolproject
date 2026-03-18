@@ -1,4 +1,4 @@
-package com.eric.webbprojekt.Service;
+package com.eric.webbprojekt.service;
 
 import com.eric.webbprojekt.dto.CreateMovieDTO;
 import com.eric.webbprojekt.dto.MovieDTO;
@@ -8,7 +8,6 @@ import com.eric.webbprojekt.entity.Movie;
 import com.eric.webbprojekt.exception.ResourceNotFoundException;
 import com.eric.webbprojekt.mapper.MovieMapper;
 import com.eric.webbprojekt.repository.MovieRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;

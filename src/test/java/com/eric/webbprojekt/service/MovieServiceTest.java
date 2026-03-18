@@ -1,6 +1,6 @@
 package com.eric.webbprojekt.service;
 
-import com.eric.webbprojekt.Service.MovieService;
+import com.eric.webbprojekt.service.MovieService;
 import com.eric.webbprojekt.dto.CreateMovieDTO;
 import com.eric.webbprojekt.dto.MovieDTO;
 import com.eric.webbprojekt.dto.UpdateMovieDTO;
