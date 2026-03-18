@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="pagination(page, search)" class="pager" th:if="${page.totalPages > 0}">
+    <span th:text="'Sida ' + (${page.number} + 1) + ' av ' + ${page.totalPages}"></span>
+    <div style="margin-top: 8px;">
+        <a th:if="${page.hasPrevious()}"
+           th:href="@{/movies(page=${page.number - 1}, size=${page.size}, sort='title,asc', q=${search.q}, genre=${search.genre}, minDuration=${search.minDuration}, maxDuration=${search.maxDuration})}">
+            Föregående
+        </a>
+
+        <a th:if="${page.hasNext()}"
+           th:href="@{/movies(page=${page.number + 1}, size=${page.size}, sort='title,asc', q=${search.q}, genre=${search.genre}, minDuration=${search.minDuration}, maxDuration=${search.maxDuration})}">
+            Nästa
+        </a>
+    </div>
+</div>
+
+</body>
+</html>
