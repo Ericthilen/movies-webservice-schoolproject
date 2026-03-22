@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redigera film</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Redigera film</h1>
+
+    <form th:action="@{/movies/{id}(id=${id})}" th:object="${movie}" method="post" class="movie-form">
+        <label>Titel</label>
+        <input type="text" th:field="*{title}">
+        <div th:if="${#fields.hasErrors('title')}" th:errors="*{title}" class="field-error"></div>
+
+        <label>Beskrivning</label>
+        <textarea th:field="*{description}"></textarea>
+        <div th:if="${#fields.hasErrors('description')}" th:errors="*{description}" class="field-error"></div>
+
+        <label>Regissör</label>
+        <input type="text" th:field="*{director}">
+        <div th:if="${#fields.hasErrors('director')}" th:errors="*{director}" class="field-error"></div>
+
+        <label>Utgivningsdatum</label>
+        <input type="date" th:field="*{releaseDate}">
+        <div th:if="${#fields.hasErrors('releaseDate')}" th:errors="*{releaseDate}" class="field-error"></div>
+
+        <label>Längd i minuter</label>
+        <input type="number" th:field="*{durationMinutes}">
+        <div th:if="${#fields.hasErrors('durationMinutes')}" th:errors="*{durationMinutes}" class="field-error"></div>
+
+        <label>Genre</label>
+        <select th:field="*{genre}">
+            <option value="">Välj genre</option>
+            <option th:each="g : ${genres}" th:value="${g}" th:text="${g}"></option>
+        </select>
+        <div th:if="${#fields.hasErrors('genre')}" th:errors="*{genre}" class="field-error"></div>
+
+        <label>Medverkande (kommaseparerat)</label>
+        <input type="text" th:field="*{mainActorsCsv}">
+        <div th:if="${#fields.hasErrors('mainActorsCsv')}" th:errors="*{mainActorsCsv}" class="field-error"></div>
+
+        <label>Bild-URL</label>
+        <input type="text" th:field="*{coverImageUrl}">
+
+        <button type="submit" class="btn btn-primary">Uppdatera</button>
+        <a th:href="@{/movies}" class="btn btn-outline">Tillbaka</a>
+    </form>
+</div>
+</body>
+</html>

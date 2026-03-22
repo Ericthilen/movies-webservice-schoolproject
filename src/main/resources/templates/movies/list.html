@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filmer - MovieDB</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <h1>
+        <span>Filmer</span>
+        <a th:href="@{/movies/new}" class="btn btn-primary">Ny film</a>
+    </h1>
+
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+
+    <form th:action="@{/movies}" method="get" th:object="${search}" class="search-form">
+        <input type="text" th:field="*{q}" placeholder="Sök på titel eller regissör...">
+
+        <select th:field="*{genre}">
+            <option value="">Alla genrer</option>
+            <option th:each="g : ${genres}" th:value="${g}" th:text="${g}"></option>
+        </select>
+
+        <input type="number" th:field="*{minDuration}" placeholder="Min längd">
+        <input type="number" th:field="*{maxDuration}" placeholder="Max längd">
+
+        <div th:if="${#fields.hasErrors('durationRangeValid')}" class="alert alert-danger">
+            <span th:errors="*{durationRangeValid}"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Sök</button>
+        <a th:href="@{/movies}" class="btn btn-outline">Rensa</a>
+    </form>
+
+    <div th:if="${moviesPage.totalElements == 0}" class="alert alert-info">
+        Inga filmer hittades.
+    </div>
+
+    <div class="movie-grid">
+        <div th:each="movie : ${moviesPage.content}" class="movie-card">
+            <div class="movie-poster-container">
+                <img th:src="${movie.coverImageUrl != null && !movie.coverImageUrl.isEmpty() ? movie.coverImageUrl : 'https://via.placeholder.com/400x600?text=' + movie.title}"
+                     class="movie-poster"
+                     th:alt="${movie.title}">
+            </div>
+
+            <div class="movie-content">
+                <div class="movie-genre" th:text="${movie.genre}">Genre</div>
+                <div class="movie-title" th:text="${movie.title}">Titel</div>
+                <div class="movie-info">
+                    <span th:text="${movie.releaseDate}">2024-01-01</span> &bull;
+                    <span th:text="${movie.durationMinutes} + ' min'">120 min</span>
+                </div>
+                <p class="movie-description" th:text="${movie.description}">Beskrivning</p>
+                <div class="movie-actors" th:if="${movie.mainActors != null && !movie.mainActors.isEmpty()}">
+                    Medverkande: <span th:text="${#strings.listJoin(movie.mainActors, ', ')}"></span>
+                </div>
+            </div>
+
+            <div class="movie-actions">
+                <a th:href="@{/movies/{id}/edit(id=${movie.id})}" class="btn btn-outline">Redigera</a>
+                <form th:action="@{/movies/{id}/delete(id=${movie.id})}" method="post" onsubmit="return confirm('Är du säker?')">
+                    <button type="submit" class="btn-danger-text">Ta bort</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="pagination" th:if="${moviesPage.totalPages > 1}">
+        <a th:each="i : ${#numbers.sequence(0, moviesPage.totalPages - 1)}"
+           th:href="@{/movies(page=${i}, q=${search.q}, genre=${search.genre}, minDuration=${search.minDuration}, maxDuration=${search.maxDuration})}"
+           class="pagination-item"
+           th:classappend="${i == moviesPage.number} ? ' active' : ''"
+           th:text="${i + 1}">
+        </a>
+    </div>
+</div>
+</body>
+</html>

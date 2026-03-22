@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sidan hittades inte (404)</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+        .error-box { background: #fff3cd; border: 1px solid #ffeeba; color: #856404; padding: 20px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="error-box">
+        <h1>Sidan hittades inte (404)</h1>
+        <p>Den resurs du letar efter verkar inte finnas.</p>
+        <p th:if="${message}" th:text="${message}"></p>
+        <a th:href="@{/movies}">Tillbaka till filmlistan</a>
+    </div>
+</body>
+</html>
