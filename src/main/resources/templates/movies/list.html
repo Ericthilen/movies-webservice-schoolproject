@@ -69,12 +69,21 @@
     </div>
 
     <div class="pagination" th:if="${moviesPage.totalPages > 1}">
+        <a th:if="${moviesPage.hasPrevious()}"
+           th:href="@{/movies(page=${moviesPage.number - 1}, q=${search.q}, genre=${search.genre}, minDuration=${search.minDuration}, maxDuration=${search.maxDuration})}"
+           class="pagination-item">&laquo; Föregående</a>
+
         <a th:each="i : ${#numbers.sequence(0, moviesPage.totalPages - 1)}"
+           th:if="${(i >= moviesPage.number - 2 && i <= moviesPage.number + 2) || i == 0 || i == moviesPage.totalPages - 1}"
            th:href="@{/movies(page=${i}, q=${search.q}, genre=${search.genre}, minDuration=${search.minDuration}, maxDuration=${search.maxDuration})}"
            class="pagination-item"
            th:classappend="${i == moviesPage.number} ? ' active' : ''"
            th:text="${i + 1}">
         </a>
+
+        <a th:if="${moviesPage.hasNext()}"
+           th:href="@{/movies(page=${moviesPage.number + 1}, q=${search.q}, genre=${search.genre}, minDuration=${search.minDuration}, maxDuration=${search.maxDuration})}"
+           class="pagination-item">Nästa &raquo;</a>
     </div>
 </div>
 </body>
