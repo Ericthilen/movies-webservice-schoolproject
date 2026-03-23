@@ -20,6 +20,7 @@ class MovieMapperTest {
     void toEntity_shouldMapAllFields() {
         CreateMovieDTO dto = new CreateMovieDTO();
         dto.setTitle("Title");
+        dto.setDescription("Description");
         dto.setReleaseDate(LocalDate.of(2020, 1, 1));
         dto.setDirector("Director");
         dto.setDurationMinutes(120);
@@ -41,6 +42,7 @@ class MovieMapperTest {
         Movie entity = new Movie();
         UpdateMovieDTO dto = new UpdateMovieDTO();
         dto.setTitle("New Title");
+        dto.setDescription("New Description");
         dto.setReleaseDate(LocalDate.of(2021, 1, 1));
         dto.setDirector("New Director");
         dto.setDurationMinutes(130);
@@ -62,6 +64,7 @@ class MovieMapperTest {
         Movie entity = new Movie();
         entity.setId(1L);
         entity.setTitle("Title");
+        entity.setDescription("Description");
         entity.setReleaseDate(LocalDate.of(2020, 1, 1));
         entity.setDirector("Director");
         entity.setDurationMinutes(120);

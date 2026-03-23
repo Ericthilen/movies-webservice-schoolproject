@@ -38,6 +38,7 @@ class MovieServiceTest {
     void shouldCreateAndRetrieveMovie() {
         CreateMovieDTO dto = new CreateMovieDTO();
         dto.setTitle("Test Movie");
+        dto.setDescription("Test Description");
         dto.setDirector("Test Director");
         dto.setReleaseDate(LocalDate.now());
         dto.setDurationMinutes(120);
@@ -61,6 +62,7 @@ class MovieServiceTest {
     void shouldUpdateMovie() {
         CreateMovieDTO createDto = new CreateMovieDTO();
         createDto.setTitle("Original Title");
+        createDto.setDescription("Original Description");
         createDto.setDirector("Director");
         createDto.setReleaseDate(LocalDate.now());
         createDto.setDurationMinutes(100);
@@ -69,6 +71,7 @@ class MovieServiceTest {
 
         UpdateMovieDTO updateDto = new UpdateMovieDTO();
         updateDto.setTitle("Updated Title");
+        updateDto.setDescription("Updated Description");
         updateDto.setDirector("New Director");
         updateDto.setReleaseDate(createDto.getReleaseDate());
         updateDto.setDurationMinutes(110);
@@ -87,6 +90,7 @@ class MovieServiceTest {
     void shouldSearchMovies() {
         CreateMovieDTO dto1 = new CreateMovieDTO();
         dto1.setTitle("Alpha");
+        dto1.setDescription("Description Alpha");
         dto1.setDirector("Director A");
         dto1.setReleaseDate(LocalDate.now());
         dto1.setDurationMinutes(100);
@@ -95,6 +99,7 @@ class MovieServiceTest {
 
         CreateMovieDTO dto2 = new CreateMovieDTO();
         dto2.setTitle("Beta");
+        dto2.setDescription("Description Beta");
         dto2.setDirector("Director B");
         dto2.setReleaseDate(LocalDate.now());
         dto2.setDurationMinutes(200);

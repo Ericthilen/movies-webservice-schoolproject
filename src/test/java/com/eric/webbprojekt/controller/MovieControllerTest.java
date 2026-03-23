@@ -45,6 +45,7 @@ class MovieControllerTest {
     void shouldCreateMovie() throws Exception {
         mockMvc.perform(post("/movies")
                         .param("title", "Inception")
+                        .param("description", "A thief who steals corporate secrets through the use of dream-sharing technology.")
                         .param("director", "Christopher Nolan")
                         .param("releaseDate", "2010-07-16")
                         .param("durationMinutes", "148")
@@ -78,6 +79,7 @@ class MovieControllerTest {
     void shouldShowErrorWhenUpdateValidationFails() throws Exception {
         var movie = new Movie();
         movie.setTitle("Original");
+        movie.setDescription("Original description");
         movie.setDirector("Director");
         movie.setReleaseDate(LocalDate.now());
         movie.setDurationMinutes(100);
@@ -86,6 +88,7 @@ class MovieControllerTest {
 
         mockMvc.perform(post("/movies/" + movie.getId())
                         .param("title", "") // Invalid
+                        .param("description", "New description")
                         .param("director", "New Director")
                         .param("releaseDate", "2020-01-01")
                         .param("durationMinutes", "120")
@@ -102,6 +105,7 @@ class MovieControllerTest {
     void shouldSearchMovies() throws Exception {
         var movie = new Movie();
         movie.setTitle("Matrix");
+        movie.setDescription("A computer hacker learns from mysterious rebels about the true nature of his reality and his role in the war against its controllers.");
         movie.setDirector("Wachowskis");
         movie.setReleaseDate(LocalDate.now());
         movie.setDurationMinutes(136);
@@ -121,6 +125,7 @@ class MovieControllerTest {
     void shouldShowEditForm() throws Exception {
         var movie = new Movie();
         movie.setTitle("Edit Me");
+        movie.setDescription("Description to be edited");
         movie.setDirector("Director");
         movie.setReleaseDate(LocalDate.now());
         movie.setDurationMinutes(100);
@@ -138,6 +143,7 @@ class MovieControllerTest {
     void shouldUpdateMovie() throws Exception {
         var movie = new Movie();
         movie.setTitle("Old Title");
+        movie.setDescription("Old description");
         movie.setDirector("Director");
         movie.setReleaseDate(LocalDate.now());
         movie.setDurationMinutes(100);
@@ -146,6 +152,7 @@ class MovieControllerTest {
 
         mockMvc.perform(post("/movies/" + movie.getId())
                         .param("title", "New Title")
+                        .param("description", "New description")
                         .param("director", "New Director")
                         .param("releaseDate", "2020-01-01")
                         .param("durationMinutes", "120")
@@ -172,6 +179,7 @@ class MovieControllerTest {
     void shouldDeleteMovie() throws Exception {
         var movie = new Movie();
         movie.setTitle("To Delete");
+        movie.setDescription("Description of movie to be deleted");
         movie.setDirector("Director");
         movie.setReleaseDate(LocalDate.now());
         movie.setDurationMinutes(100);
